@@ -184,7 +184,7 @@ local ESPConfig = {
     DynamicBoxesCheap = false,           -- needs DynamicBoxes enabled, only tracks main parts
     DynamicBoxesIncludeAll = false,      -- needs DynamicBoxes enabled, includes every BasePart in the model
     VisibilityCheckRate = 0.3,
-    MaxDistance = 0, -- 0 = unlimited, in studs
+    MaxDistance = 150, -- 0 = unlimited, in studs
 
     -- boxes
     Boxes = false,
