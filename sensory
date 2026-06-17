@@ -184,7 +184,7 @@ local ESPConfig = {
     DynamicBoxesCheap = false,           -- needs DynamicBoxes enabled, only tracks main parts
     DynamicBoxesIncludeAll = false,      -- needs DynamicBoxes enabled, includes every BasePart in the model
     VisibilityCheckRate = 0.3,
-    MaxDistance = 150, -- 0 = unlimited, in studs
+    MaxDistance = 0, -- 0 = unlimited, in studs
 
     -- boxes
     Boxes = false,
@@ -2222,6 +2222,11 @@ local ScanDirectories = LPHNoVirtualize(function()
                             local humanoid = child:FindFirstChild("Humanoid")
                             if nonHuman or (not humanoid or humanoid.Health > 0) then
                                 local actualName = (displayName and displayName ~= "") and displayName or child.Name
+                                local maxDist = ESPConfig.MaxDistance or 0
+                                if maxDist > 0 then
+                                    local rp = child:IsA("Model") and (child.PrimaryPart or child:FindFirstChild("HumanoidRootPart") or child:FindFirstChildWhichIsA("BasePart")) or child
+                                    if rp and (Camera.CFrame.Position - rp.Position).Magnitude > maxDist then continue end
+                                end
                                 newTracked[child] = {
                                     name = actualName,
                                     Cheap = isCheap,
